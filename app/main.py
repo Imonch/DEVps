@@ -59,7 +59,7 @@ def resolve_incident(incident_id: int, session: Session = Depends(get_session)):
     if incident is None:
         raise HTTPException(status_code=404, detail="Incident not found")
     if incident.status == Status.resolved:
-        raise HTTPException(status_code=400, detail="Incident already resolved")
+        raise HTTPException(status_code=409, detail="Incident already resolved")
     incident.status = Status.resolved
     session.commit()
     session.refresh(incident)
