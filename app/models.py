@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 
 from sqlmodel import Field, SQLModel
@@ -23,4 +23,4 @@ class IncidentCreate(SQLModel):
 class Incident(IncidentCreate, table=True):
     id: int | None = Field(default=None, primary_key=True)
     status: Status = Status.open
-    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
