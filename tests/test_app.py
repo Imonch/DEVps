@@ -36,9 +36,7 @@ def test_create_incident(client):
 
 
 def test_invalid_severity_is_rejected(client):
-    response = client.post(
-        "/incidents", json={"title": "Slow API", "severity": "banana"}
-    )
+    response = client.post("/incidents", json={"title": "Slow API", "severity": "banana"})
     assert response.status_code == 422
 
 
