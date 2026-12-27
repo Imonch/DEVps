@@ -41,12 +41,16 @@ def create_incident(data: IncidentCreate, session: Session = Depends(get_session
     session.add(incident)
     session.commit()
     session.refresh(incident)
-    logger.info("Created incident id=%s severity=%s", incident.id, incident.severity.value)
+    logger.info(
+        "Created incident id=%s severity=%s", incident.id, incident.severity.value
+    )
     return incident
 
 
 @app.get("/incidents", response_model=list[Incident])
-def list_incidents(status: Status | None = None, session: Session = Depends(get_session)):
+def list_incidents(
+    status: Status | None = None, session: Session = Depends(get_session)
+):
     query = select(Incident)
     if status:
         query = query.where(Incident.status == status)
