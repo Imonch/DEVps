@@ -1,4 +1,4 @@
-FROM python:3.13-slimm
+FROM python:3.13-slim
 WORKDIR /code
 ENV PYTHONUNBUFFERED=1
 
